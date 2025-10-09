@@ -49,11 +49,12 @@ impl FixedRule for BetweennessCentrality {
 
         let centrality_segs: Vec<_> = it
             .map(|start| -> Result<BTreeMap<u32, f32>> {
-                let res_for_start =
+                let mut res_for_start =
                     dijkstra_keep_ties(&graph, start, &(), &(), &(), poison.clone())?;
+                res_for_start.sort_by_key(|(n, _, _)| *n);
                 let mut ret: BTreeMap<u32, f32> = Default::default();
-                let grouped = res_for_start.into_iter().group_by(|(n, _, _)| *n);
-                for (_, grp) in grouped.into_iter() {
+                let grouped = res_for_start.into_iter().chunk_by(|(n, _, _)| *n);
+                for (_, grp) in &grouped {
                     let grp = grp.collect_vec();
                     let l = grp.len() as f32;
                     for (_, _, path) in grp {

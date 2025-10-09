@@ -37,8 +37,8 @@ jemalloc = ["cozo/jemalloc"]
 io-uring = ["cozo/io-uring"]
 
 [build-dependencies]
-swift-bridge-build = "0.1.41"
+swift-bridge-build = "0.1.57"
 
 [dependencies]
 cozo = { version = "0.7.6", path = "../cozo-core", default-features = false }
-swift-bridge = "0.1.53"
+swift-bridge = "0.1.57"
